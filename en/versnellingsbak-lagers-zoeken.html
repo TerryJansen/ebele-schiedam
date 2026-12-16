@@ -649,8 +649,20 @@ const f=x=>x==null?'–':(EN?String(x):String(x).replace('.',','));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId={};DATA.forEach(x=>byId[x.id]=x);
 let STOCK={},LOADED=false;const qty=x=>STOCK[x.id];
-const stockCell=x=>{if(!LOADED)return '<span class="lz-st"></span>';const q=qty(x);return q>0?'<span class="lz-st ok">'+q+(EN?' in stock':' op voorraad')+'</span>':'<span class="lz-st no">'+(EN?'On request':'Op aanvraag')+'</span>';};
-fetch('voorraad.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;STOCK=j.items;LOADED=true;if(j.datum){const n=document.getElementById('lzStockNote');if(n)n.textContent=(EN?'Stock updated on ':'Voorraad bijgewerkt op ')+new Date(j.datum).toLocaleDateString(EN?'en-GB':'nl-NL',{day:'numeric',month:'long',year:'numeric'})+(EN?'. All sizes in millimetres.':'. Alle maten in millimeters.');}list();route();}).catch(()=>{});
+const stockCell0=x=>{if(!LOADED)return '<span class="lz-st"></span>';const q=qty(x);return q>0?'<span class="lz-st ok">'+q+(EN?' in stock':' op voorraad')+'</span>':'<span class="lz-st no">'+(EN?'On request':'Op aanvraag')+'</span>';};const stockCell=x=>stockCell0(x).replace('<span ','<span data-live="'+x.id+'" ');
+const PID={"vb4": "10148571", "vb17": "10087396", "vb19": "10054068", "vb61": "10301714", "vb72": "10140728", "vb76": "10143543"};const LIVE={},LIVEQ=new Set();let liveT=null,liveNote=false;
+function liveIds(){const s=new Set([...document.querySelectorAll('[data-live]')].map(e=>e.dataset.live));const m=location.hash.match(/art=([^&]+)/);if(m)s.add(decodeURIComponent(m[1]));return [...s].filter(id=>PID[id]&&!(id in LIVE)&&!LIVEQ.has(id)).slice(0,50);}
+function liveScan(){clearTimeout(liveT);liveT=setTimeout(()=>{const ids=liveIds();if(!ids.length)return;ids.forEach(i=>LIVEQ.add(i));
+ fetch('/api/voorraad?ids='+ids.map(i=>PID[i]).join(','),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ids.forEach(i=>LIVEQ.delete(i));if(!j||!j.q)return;let ch=false;
+  for(const id of ids){const q=j.q[PID[id]];LIVE[id]=q;if(q!=null&&STOCK[id]!==q){STOCK[id]=q;ch=true;}}
+  if(ch&&!LOADED)LOADED=true;
+  document.querySelectorAll('[data-live]').forEach(e=>{const id=e.dataset.live;if(LIVE[id]!=null&&byId[id]&&e.dataset.done!=='1'){const t=document.createElement('div');t.innerHTML=stockCell(byId[id]);const n=t.firstElementChild;if(n){n.dataset.done='1';e.replaceWith(n);}}});
+  if(ch&&/art=/.test(location.hash)&&typeof route==='function')route();
+  liveScan();}).catch(()=>ids.forEach(i=>LIVEQ.delete(i)));},150);}
+const liveStart=()=>{new MutationObserver(liveScan).observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',liveScan);liveScan();};
+if(document.body)liveStart();else document.addEventListener('DOMContentLoaded',liveStart);
+
+fetch('voorraad.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.items)return;STOCK=Object.assign({},j.items,Object.fromEntries(Object.entries(LIVE).filter(([k,v])=>v!=null)));LOADED=true;if(j.datum){const n=document.getElementById('lzStockNote');if(n)n.textContent=(EN?'Stock updated on ':'Voorraad bijgewerkt op ')+new Date(j.datum).toLocaleDateString(EN?'en-GB':'nl-NL',{day:'numeric',month:'long',year:'numeric'})+(EN?'. All sizes in millimetres.':'. Alle maten in millimeters.');}list();route();}).catch(()=>{});
 
 const VS=MODE==='vs';
 const DIMS=VS?['L']:['d','D','B'];
