@@ -313,7 +313,7 @@ footer{background:var(--navy);color:#8d92bd;font-size:.86rem}
 .btn-ghost:hover,.btn-ghost:focus-visible{color:var(--navy);background:#dfe2ea;border-color:var(--navy)}
 .hero .btn-ghost,.assort .btn-ghost,.side-card .btn-ghost,.cta-band .btn-ghost{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.78)}
 .hero .btn-ghost:hover,.hero .btn-ghost:focus-visible,.assort .btn-ghost:hover,.assort .btn-ghost:focus-visible,.side-card .btn-ghost:hover,.side-card .btn-ghost:focus-visible,.cta-band .btn-ghost:hover,.cta-band .btn-ghost:focus-visible{color:#fff;background:rgba(0,183,243,.28)}
-</style>
+.lz-dim{font-weight:500;color:var(--muted,#5f6380);font-size:.86em;white-space:nowrap;margin-left:4px}.lz-h1dim{display:block;font-size:.5em;font-weight:600;color:var(--muted,#5f6380);margin-top:4px}</style>
 <link rel="stylesheet" href="mobile-fixes.css">
 <script src="mobile-fixes.js" defer></script>
 <script src="ebele-lager.js" defer></script>
@@ -634,6 +634,8 @@ const DATA=J.R.map(r=>{const t=J.T[r[3]];return {id:r[0],n:r[1],m:J.M[r[2]],g:J.
 const ORDER=J.G.map(g=>g[LG]);
 const $=id=>document.getElementById(id);
 const f=x=>x==null?'–':String(x);
+const dimTxt=x=>(x.d!=null&&x.D!=null&&x.B!=null)?f(x.d)+' × '+f(x.D)+' × '+f(x.B)+' mm':(x.d!=null&&x.D!=null?f(x.d)+' × '+f(x.D)+' mm':'');
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId={};DATA.forEach(x=>byId[x.id]=x);
 let STOCK={},LOADED=true;DATA.forEach(x=>{if(x.q>0)STOCK[x.id]=x.q;});const qty=x=>STOCK[x.id];
@@ -752,7 +754,7 @@ const thumb=x=>x.th==='lineaire-lagers'?NOIMG:'img/zoek/'+x.th+'.webp';
 function tr(x,mv){const st='';
  const c=(k)=>'<span class="c'+(mv[k]!=null?' hit':'')+'">'+f(x[k])+'</span>';
  return '<a class="lz-tr" href="en/lagers-zoeken.html#lager='+x.id+'"><span class="lz-ico"><img src="'+thumb(x)+'" alt="" loading="lazy"></span>'+
- '<span class="lz-nr"><b>'+esc(x.n)+'</b><small>'+esc(x.t)+' · '+esc(x.m)+'</small><span class="lz-mob"><span class="mm"><i>Bore</i> '+f(x.d)+' mm</span><span class="mm"><i>Outside</i> '+f(x.D)+' mm</span><span class="mm"><i>Width</i> '+f(x.B)+' mm</span>'+stockCell(x)+'</span></span>'+
+ '<span class="lz-nr"><b>'+esc(x.n)+(dimTxt(x)?' <span class="lz-dim">'+dimTxt(x)+'</span>':'')+'</b><small>'+esc(x.t)+' · '+esc(x.m)+'</small><span class="lz-mob"><span class="mm"><i>Bore</i> '+f(x.d)+' mm</span><span class="mm"><i>Outside</i> '+f(x.D)+' mm</span><span class="mm"><i>Width</i> '+f(x.B)+' mm</span>'+stockCell(x)+'</span></span>'+
  '<span class="m">'+esc(x.m)+'</span>'+c('d')+c('D')+c('B')+stockCell(x)+'<span class="lz-arr">›</span></a>';}
 function banner(){const g=gsel.value,b=$('lzSoort');if(!g){b.hidden=true;return;}
  const name=g==='rvs'?'Stainless steel bearings':(g.startsWith('t:')?g.slice(2)+'s':g.slice(2));const n=DATA.filter(x=>match(x,'',null,null,null,false,g,'')).length;
@@ -793,7 +795,7 @@ function detail(x){try{window.EbeleRecent&&EbeleRecent.add({id:"lager-"+x.id,lab
  '<div class="lz-card"><h2>Specifications</h2><table class="lz-tbl">'+
  spec('Part number',esc(x.n))+spec('Brand',esc(x.m))+spec('Type',esc(x.t))+spec('Bore diameter (d)',x.d!=null?f(x.d)+' mm':null)+spec('Outside diameter (D)',x.D!=null?f(x.D)+' mm':null)+spec('Width (B)',x.B!=null?f(x.B)+' mm':null)+spec('Weight',x.w!=null?f(x.w)+' kg':null)+spec('Seal',x.a)+spec('Bearing clearance',x.c)+spec('Insulation',vlOf(x.n))+spec('Material',x.r?'Stainless steel':null)+
  '</table></div></div>'+
- '<div class="lz-col"><div class="lz-card lz-box"><div class="lz-pic"><img src="'+img+'" alt=""><div><div class="lz-t">'+esc(x.t)+'</div><h1>'+esc(x.n)+'</h1><div class="sub">Brand: <b>'+esc(x.m)+'</b></div></div></div>'+
+ '<div class="lz-col"><div class="lz-card lz-box"><div class="lz-pic"><img src="'+img+'" alt=""><div><div class="lz-t">'+esc(x.t)+'</div><h1>'+esc(x.n)+(dimTxt(x)?' <span class="lz-h1dim">'+dimTxt(x)+'</span>':'')+'</h1><div class="sub">Brand: <b>'+esc(x.m)+'</b></div></div></div>'+
  '<div class="lz-avail"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>'+(qty(x)>0?'<div>'+qty(x)+' in stock<small>Ready for collection or shipping 1 day after ordering</small></div>':'<div>Available<small>Usually delivered within one working day</small></div>')+'</div>'+
  '<a class="btn btn-primary" href="en/offerte.html?product='+encodeURIComponent(x.n+' '+x.m)+'">Request a quote</a>'+
  '<div class="lz-call">Prefer to call? <a href="tel:+31104264354" style="color:inherit;font-weight:700;text-decoration:underline">010 426 43 54</a></div></div>'+
@@ -804,7 +806,7 @@ function detail(x){try{window.EbeleRecent&&EbeleRecent.add({id:"lager-"+x.id,lab
 const ckey=y=>{let s=String(y.n).toUpperCase().replace(/\s*\([^)]*\)/g,'').trim();if(y.m==='FAG')s=s.replace(/^([0-9A-Z]+?)-C(?=-|$)/,'$1');return s.replace(/[^0-9A-Z]/g,'');};let KMAP=null;const sameType=x=>{if(!KMAP){KMAP=new Map();DATA.forEach(y=>{const k=ckey(y);if(!KMAP.has(k))KMAP.set(k,[]);KMAP.get(k).push(y);});}const k=ckey(x);return (KMAP.get(k)||[]).filter(y=>y.id!==x.id&&y.m!==x.m).slice(0,8);};
 const VLC={"VL0241": "Insulating coating on the outer ring, standard version", "VL0244": "Insulating coating on the outer ring, heavier insulation version", "VL0246": "Insulating coating on the outer ring, advanced insulation version", "VL2071": "Insulating coating on the inner ring, standard version", "VL2074": "Insulating coating on the inner ring, heavier insulation version", "VL2076": "Insulating coating on the inner ring, advanced insulation version"};const vlOf=n=>{const m=String(n).toUpperCase().match(/VL(0241|0244|0246|2071|2074|2076)/);return m?VLC['VL'+m[1]]+' ('+m[0]+')':null;};
 function route(){const m=location.hash.match(/lager=([^&]+)/);const x=m&&byId[decodeURIComponent(m[1])];
- $('lzList').hidden=!!x;$('lzDetail').hidden=!x;if(x){detail(x);document.title=x.n+' '+x.m+' — Ebele Schiedam';window.scrollTo(0,0);}else{document.title='Bearing finder — Ebele Schiedam';}}
+ $('lzList').hidden=!!x;$('lzDetail').hidden=!x;if(x){detail(x);document.title=x.n+' '+x.m+(dimTxt(x)?' – '+dimTxt(x):'')+' — Ebele Schiedam';window.scrollTo(0,0);}else{document.title='Bearing finder — Ebele Schiedam';}}
 window.addEventListener('hashchange',route);
 const p=new URLSearchParams(location.search);if(p.get('q'))$('fq').value=p.get('q');
 ['d','D','B'].forEach(k=>{const v=p.get(k);if(v)$('f'+k).value=v;});if(p.get('tol'))$('ft').checked=true;
