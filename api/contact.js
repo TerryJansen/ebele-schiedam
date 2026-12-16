@@ -19,6 +19,10 @@ const FIELD_LIMITS = {
   woonplaats: 120,
   aanvraag: 5000,
   productgroepen: 1000,
+  merkvoorkeur: 80,
+  levertijd: 80,
+  levering: 120,
+  taal: 20,
 };
 const DYNAMIC_FIELD_PATTERN = /^(aantal|product_detail)_([1-9][0-9]*)$/;
 
@@ -40,8 +44,12 @@ const FIELD_LABELS = {
   bedrijf: "Bedrijf",
   postcode: "Postcode",
   woonplaats: "Woonplaats",
-  aanvraag: "Uw aanvraag",
+  aanvraag: "Aanvraag / toelichting",
   productgroepen: "Productgroepen",
+  merkvoorkeur: "Merkvoorkeur",
+  levertijd: "Wanneer nodig",
+  levering: "Ophalen of bezorgen",
+  taal: "Taal van de website",
 };
 
 function getFieldLabel(field) {
@@ -49,8 +57,8 @@ function getFieldLabel(field) {
   const dynamicField = DYNAMIC_FIELD_PATTERN.exec(field);
   if (!dynamicField) return field;
   return dynamicField[1] === "aantal"
-    ? `Aantal productgroep ${dynamicField[2]}`
-    : `Productgroep ${dynamicField[2]}`;
+    ? `Aantal product ${dynamicField[2]}`
+    : `Product ${dynamicField[2]}`;
 }
 
 function escapeHtml(value = "") {
@@ -151,16 +159,20 @@ async function processRequest(request) {
     }
 
     const fields = await getFields(request);
+    // Engelse site (en/) stuurt taal=Engels mee: bedankpagina en meldingen in het Engels
+    const isEn = String(fields.taal || "").trim().toLowerCase() === "engels";
+    const t = (nl, en) => (isEn ? en : nl);
+    const lang = isEn ? "en/" : "";
     // Honeypot: echte bezoekers zien of vullen dit veld niet in.
     // Bots krijgen stilzwijgend dezelfde bedankredirect en proberen niet opnieuw te mailen.
     if (String(fields.website || "").trim()) {
-      return Response.redirect(`${SITE_URL}/bedankt.html`, 303);
+      return Response.redirect(`${SITE_URL}/${lang}bedankt.html`, 303);
     }
 
     const turnstileToken = String(fields["cf-turnstile-response"] || "").trim();
     const turnstileOk = await verifyTurnstile(turnstileToken, request);
     if (!turnstileOk) {
-      return new Response("Verificatie mislukt. Vink de beveiligingscheck aan en probeer opnieuw.", { status: 403 });
+      return new Response(t("Verificatie mislukt. Vink de beveiligingscheck aan en probeer opnieuw.", "Verification failed. Please tick the security check and try again."), { status: 403 });
     }
 
     const email = String(fields.email || "").trim();
@@ -185,10 +197,10 @@ async function processRequest(request) {
     }
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return new Response("Een geldig e-mailadres is verplicht", { status: 400 });
+      return new Response(t("Een geldig e-mailadres is verplicht", "A valid email address is required"), { status: 400 });
     }
     if (!isVacancyAlert && !name) {
-      return new Response("Naam is verplicht", { status: 400 });
+      return new Response(t("Naam is verplicht", "Name is required"), { status: 400 });
     }
 
     const rawSubject = String(fields._subject || "");
@@ -198,7 +210,7 @@ async function processRequest(request) {
     const subject = rawSubject.trim() || "Nieuwe aanvraag via Ebele Schiedam";
 
     if (isRateLimited(request)) {
-      return new Response("Te veel aanvragen. Probeer het later opnieuw.", {
+      return new Response(t("Te veel aanvragen. Probeer het later opnieuw.", "Too many requests. Please try again later."), {
         status: 429,
         headers: { "Retry-After": "600" },
       });
@@ -236,7 +248,7 @@ async function processRequest(request) {
       return new Response("E-mail kon niet worden verzonden", { status: 502 });
     }
 
-    return Response.redirect(`${SITE_URL}/${isVacancyAlert ? "vacature-bedankt.html" : "bedankt.html"}`, 303);
+    return Response.redirect(`${SITE_URL}/${lang}${isVacancyAlert ? "vacature-bedankt.html" : "bedankt.html"}`, 303);
   } catch (error) {
     console.error("Form error", error);
     return new Response("Ongeldige aanvraag", { status: 400 });

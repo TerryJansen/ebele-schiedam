@@ -323,6 +323,69 @@ footer{background:var(--navy);color:#8d92bd;font-size:.86rem}
 <link rel="stylesheet" href="mobile-fixes.css">
 <script src="mobile-fixes.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+/* ——— Productkiezer offerte ——— */
+.ol-block{margin-top:18px}
+.ol-label{font-size:.9rem!important}
+.ol-help{font-size:.82rem;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.ol-lines{display:grid;gap:8px}
+.ol-line{display:grid;grid-template-columns:28px minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ol-nr{width:24px;height:24px;border-radius:50%;background:var(--bg);color:var(--navy);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.ol-pick{min-width:0;position:relative}
+.ol-search{position:relative}
+.ol-q{height:46px;font-size:16px!important}
+.ol-sel{display:flex;align-items:center;gap:10px;min-height:46px;min-width:0}
+.ol-sel img,.ol-opt img{width:40px;height:40px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex:none;background:#fff}
+.ol-noimg{width:40px;height:40px;border-radius:6px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);flex:none;font-size:1rem}
+.ol-txt{flex:1;min-width:0;line-height:1.3}
+.ol-txt b{display:block;color:var(--navy);font-size:.95rem;overflow-wrap:anywhere}
+.ol-txt small{display:block;color:var(--muted);font-size:.78rem}
+.ol-change{flex:none;border:none;background:none;color:var(--blue);font-family:inherit;font-weight:600;font-size:.8rem;cursor:pointer;padding:10px 6px}
+.ol-change:hover{text-decoration:underline}
+.ol-qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fafbfd}
+.ol-qty button{width:44px;height:44px;border:none;background:none;font-size:1.3rem;font-weight:600;color:var(--navy);cursor:pointer}
+.ol-qty button:hover{background:#eef2fb}
+.ol-n{width:64px!important;height:44px;border:none!important;border-left:1px solid var(--line)!important;border-right:1px solid var(--line)!important;border-radius:0!important;text-align:center;font-weight:600;padding:0 4px!important;font-size:16px!important;-moz-appearance:textfield}
+.ol-n::-webkit-inner-spin-button,.ol-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ol-del{width:44px;height:44px;border:none;background:none;color:var(--muted);border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.ol-del:hover{background:#fdecec;color:#c62828}
+.ol-del svg{width:18px;height:18px}
+.ol-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(4,5,47,.16);max-height:340px;overflow-y:auto;padding:4px}
+.ol-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:none;padding:7px 8px;border-radius:8px;cursor:pointer;font:inherit;color:var(--text)}
+.ol-opt span{min-width:0;line-height:1.3}
+.ol-opt b{display:block;color:var(--navy);font-size:.92rem}
+.ol-opt small{display:block;color:var(--muted);font-size:.76rem}
+.ol-opt.act,.ol-opt:hover{background:#f2f6fd;border-color:var(--blue)}
+.ol-free{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:2px}
+.ol-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:10px}
+.ol-add{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1.5px dashed var(--blue);border-radius:9px;background:#f5f8ff;color:var(--blue);font-family:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+.ol-add span{font-size:1.2rem;line-height:1}
+.ol-add:hover{background:#eaf1fd}
+.ol-finder{font-size:.84rem;font-weight:600;color:var(--blue)}
+.ol-error{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#fdecec;color:#a11d1d;font-size:.84rem;font-weight:600}
+.ol-opts select{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;background:#fafbfd;color:var(--text)}
+.ol-radio{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ol-radio-l{font-size:.8rem;font-weight:600;color:var(--navy);width:100%}
+.ol-radio label{display:inline-flex;align-items:center;gap:8px;margin:0;padding:0 14px;height:44px;border:1px solid var(--line);border-radius:9px;background:#fafbfd;font-size:.88rem;font-weight:500;color:var(--text);cursor:pointer}
+.ol-radio input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.ol-radio label:has(input:checked){border-color:var(--blue);background:#f2f6fd;color:var(--navy);font-weight:600}
+@media(max-width:600px){
+  .form-wrap{padding:18px 14px}
+  .form-wrap form{padding:16px 12px}
+  .ol-line{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"pick pick" "qty del";padding:10px 8px;row-gap:8px}
+  .ol-nr{display:none}
+  .ol-pick{grid-area:pick}.ol-del{grid-area:del}
+  .ol-qty{grid-area:qty;justify-self:start}
+  .ol-sug{max-height:46vh}
+  .ol-sel{flex-wrap:wrap;column-gap:10px;row-gap:0}
+  .ol-sel img,.ol-sel .ol-noimg{width:36px;height:36px}
+  .ol-txt{flex:1 1 calc(100% - 46px)}
+  .ol-change{order:3;padding:6px 0 0 46px}
+}
+</style>
+<link rel="alternate" hreflang="nl" href="https://www.ebele-schiedam.nl/offerte.html">
+<link rel="alternate" hreflang="en" href="https://www.ebele-schiedam.nl/en/offerte.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ebele-schiedam.nl/offerte.html">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -351,12 +414,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </a>
         <div class="dd-menu" role="menu">
-        <a href="product-lagers-en-lagergereedschap.html">Lagers &amp; lagergereedschap</a>
+        <a href="product-lagers-en-lagergereedschap.html">Lagers</a>
+        <a href="product-lagergereedschap.html">Lagergereedschap</a>
+        <a href="product-versnellingsbak-lagers.html">Versnellingsbaklagers</a>
         <a href="product-afdichtingstechniek.html">Afdichtingstechniek</a>
         <a href="product-v-snaren-en-v-snaarschijven.html">V-snaren &amp; -schijven</a>
         <a href="product-kettingen-en-kettingwielen.html">Kettingen &amp; kettingwielen</a>
         <a href="product-gereedschap.html">Gereedschap</a>
         <a href="product-lijmen-en-afdichtingsmiddelen.html">Lijmen &amp; afdichten</a>
+        <a href="product-smeermiddelen.html">Smeermiddelen</a>
         <a href="product-transportwielen.html">Transportwielen</a>
         <a href="product-hijs-en-hefwerktuigen.html">Hijs- &amp; hefwerktuigen</a>
         </div>
@@ -424,25 +490,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div><label for="o-mail">E-mail *</label><input id="o-mail" name="email" required type="email" autocomplete="email"></div>
           <div><label for="o-tel">Telefoon *</label><input id="o-tel" name="telefoon" required type="tel" autocomplete="tel"></div>
         </div>
-        <div class="frow" style="margin-top:14px">
-          <div style="grid-column:1/-1"><label>Productgroepen * <small>(meerdere keuzes mogelijk)</small></label>
-            <div class="product-options" role="group" aria-label="Productgroepen">
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Lagers &amp; lagergereedschap"> Lagers &amp; lagergereedschap</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Afdichtingstechniek"> Afdichtingstechniek</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="V-snaren &amp; V-snaarschijven"> V-snaren &amp; V-snaarschijven</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Kettingen &amp; kettingwielen"> Kettingen &amp; kettingwielen</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Gereedschap (BETA / KNIPEX)"> Gereedschap (BETA / KNIPEX)</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Lijmen &amp; afdichtingsmiddelen (Loctite)"> Lijmen &amp; afdichtingsmiddelen</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Transportwielen"> Transportwielen</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Hijs- en hefwerktuigen (REMA)"> Hijs- en hefwerktuigen</label>
-              <label class="product-option"><input type="checkbox" name="productgroepen" value="Anders / weet ik nog niet"> Anders / nog niet bekend</label>
-            </div>
+        <div class="ol-block" id="ol-anchor">
+          <div data-recent="offer" hidden></div>
+          <label class="ol-label" id="ol-label">Welke producten wilt u aanvragen? *</label>
+          <p class="ol-help">Typ een lagernummer, merk, maat of productnaam en kies uit de lijst. Staat het er niet bij? Typ het dan gewoon in — wij zoeken het voor u uit.</p>
+          <div id="ol-lines" class="ol-lines" role="group" aria-labelledby="ol-label"></div>
+          <div class="ol-actions">
+            <button type="button" id="ol-add" class="ol-add"><span aria-hidden="true">+</span> Nog een product toevoegen</button>
+            <a class="ol-finder" href="lagers-zoeken.html">Lagernummer onbekend? Zoek op maat</a>
           </div>
-          <div style="grid-column:1/-1"><label>Aantal per productgroep</label>
-            <div id="product-details" class="product-details"><p class="details-hint">Selecteer hierboven één of meer productgroepen. Daarna kunt u per groep het aantal invullen.</p></div>
+          <p id="ol-error" class="ol-error" role="alert" hidden>Kies of typ minimaal één product, of beschrijf hieronder wat u zoekt.</p>
+          <div id="ol-hidden"></div>
+        </div>
+        <div class="frow ol-opts" style="margin-top:18px">
+          <div><label for="o-levertijd">Wanneer nodig?</label>
+            <select id="o-levertijd" name="levertijd">
+              <option>Zo snel mogelijk</option>
+              <option>Spoed — vandaag nog</option>
+              <option>Binnen een week</option>
+              <option>Geen haast</option>
+            </select></div>
+          <div class="ol-radio" role="radiogroup" aria-labelledby="o-lev-l" style="grid-column:1/-1">
+            <span class="ol-radio-l" id="o-lev-l">Ophalen of laten bezorgen?</span>
+            <label><input type="radio" name="levering" value="Ophalen in Schiedam (Minervaweg 27)" checked> Ophalen in Schiedam</label>
+            <label><input type="radio" name="levering" value="Laten bezorgen"> Laten bezorgen</label>
           </div>
         </div>
-        <div style="margin-top:14px"><label for="o-msg">Uw aanvraag *</label><textarea id="o-msg" name="aanvraag" required placeholder="Welk product zoekt u? Type, afmetingen, merkvoorkeur, gewenste levertijd…"></textarea></div>
+        <div style="margin-top:14px"><label for="o-msg">Toelichting <small>(optioneel)</small></label><textarea id="o-msg" name="aanvraag" maxlength="5000" placeholder="Bijvoorbeeld de toepassing, het merk van de machine of een gewenste afleverdatum."></textarea></div>
         <div class="cf-turnstile" style="margin-top:14px" data-sitekey="0x4AAAAAAFgt3oC8XfXHsWxN" data-size="invisible"></div>
         <button class="fsubmit" type="submit">Offerte aanvragen</button>
         <p class="small-note">Liever direct contact? Bel <a href="tel:+31104264354">010 426 43 54</a> of mail <a href="mailto:info@ebele-schiedam.nl">info@ebele-schiedam.nl</a>.</p>
@@ -450,23 +524,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
-<script>
-(function(){
-  const productChecks=[...document.querySelectorAll('input[name="productgroepen"]')];
-  const details=document.getElementById('product-details');
-  const updateProductDetails=()=>{
-    const selected=productChecks.filter(c=>c.checked);
-    details.innerHTML=selected.length?selected.map((c,i)=>`<div class="product-detail"><strong>${c.value}</strong><input name="aantal_${i+1}" type="text" placeholder="Aantal"><input type="hidden" name="product_detail_${i+1}" value="${c.value}"></div>`).join(''): '<p class="details-hint">Selecteer hierboven één of meer productgroepen. Daarna kunt u per groep het aantal invullen.</p>';
-  };
-  const updateProductValidity=()=>{
-    const message=productChecks.some(c=>c.checked)?'':'Kies minimaal één productgroep.';
-    productChecks.forEach(c=>c.setCustomValidity(message));
-    updateProductDetails();
-  };
-  productChecks.forEach(c=>c.addEventListener('change',updateProductValidity));
-  updateProductValidity();
-})();
-</script>
+<script src="offerte.js" defer></script>
+<script src="recent.js" defer></script>
 
 </main>
 <footer>
@@ -509,6 +568,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="foot-in" style="border-top:1px solid rgba(255,255,255,.1)">
     <span>© 2026 <b>Ebele Schiedam bv</b> · KVK 24249833 · <a href="disclaimer.html" style="color:#c3c7e2">Disclaimer</a></span>
     <span><a href="tel:+31104264354" style="color:#c3c7e2">010 426 43 54</a> · <a href="mailto:info@ebele-schiedam.nl" style="color:#c3c7e2">info@ebele-schiedam.nl</a></span>
+  <a class="fb-credit" href="https://funnelbricks.com" target="_blank" rel="noopener" aria-label="Website gemaakt door Funnelbricks" style="display:inline-flex;align-items:center;gap:10px;color:#8d92bd;text-decoration:none"><span>Website gemaakt door</span><img src="img/funnelbricks-logo-wit.svg" alt="Funnelbricks" width="120" height="24" style="height:24px;width:auto;display:block"></a>
   </div>
 </footer>
 
@@ -538,5 +598,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   else window.addEventListener('load',revealHero);
 })();
 </script>
+<script src="search.js" defer></script>
 </body>
 </html>
