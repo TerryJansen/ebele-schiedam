@@ -312,7 +312,7 @@ footer{background:var(--navy);color:#8d92bd;font-size:.86rem}
 .btn-ghost:hover,.btn-ghost:focus-visible{color:var(--navy);background:#dfe2ea;border-color:var(--navy)}
 .hero .btn-ghost,.assort .btn-ghost,.side-card .btn-ghost,.cta-band .btn-ghost{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.78)}
 .hero .btn-ghost:hover,.hero .btn-ghost:focus-visible,.assort .btn-ghost:hover,.assort .btn-ghost:focus-visible,.side-card .btn-ghost:hover,.side-card .btn-ghost:focus-visible,.cta-band .btn-ghost:hover,.cta-band .btn-ghost:focus-visible{color:#fff;background:rgba(0,183,243,.28)}
-.lz-dim{font-weight:500;color:var(--muted,#5f6380);font-size:.86em;white-space:nowrap;margin-left:4px}.lz-h1dim{display:block;font-size:.5em;font-weight:600;color:var(--muted,#5f6380);margin-top:4px}</style>
+.lz-dim{font:inherit;color:inherit;white-space:nowrap}.lz-h1dim{font:inherit;color:inherit;white-space:nowrap}</style>
 <link rel="stylesheet" href="mobile-fixes.css">
 <script src="mobile-fixes.js" defer></script>
 <script src="ebele-lager.js" defer></script>
@@ -633,7 +633,7 @@ const DATA=J.R.map(r=>{const t=J.T[r[3]];return {id:r[0],n:r[1],m:J.M[r[2]],g:J.
 const ORDER=J.G.map(g=>g[LG]);
 const $=id=>document.getElementById(id);
 const f=x=>x==null?'–':String(x).replace('.',',');
-const dimTxt=x=>(x.d!=null&&x.D!=null&&x.B!=null)?f(x.d)+' × '+f(x.D)+' × '+f(x.B)+' mm':(x.d!=null&&x.D!=null?f(x.d)+' × '+f(x.D)+' mm':'');
+const dimTxt=x=>(x.d!=null&&x.D!=null&&x.B!=null)?f(x.d)+'x'+f(x.D)+'x'+f(x.B):(x.d!=null&&x.D!=null?f(x.d)+'x'+f(x.D):'');
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId={};DATA.forEach(x=>byId[x.id]=x);
@@ -784,7 +784,7 @@ function detail(x){try{window.EbeleRecent&&EbeleRecent.add({id:"lager-"+x.id,lab
  const low=x.v<5;const img=x.bi?'img/'+x.bi+'.png':thumb(x);
  const sim=sameType(x);
  const same=DATA.filter(y=>y.id!==x.id&&y.t===x.t&&y.d!=null&&x.d!=null&&y.d===x.d&&!(y.D===x.D&&y.B===x.B)).slice(0,6);
- const simHtml=l=>l.map(y=>'<a href="#lager='+y.id+'">'+esc(y.n)+' · '+esc(y.m)+'<span>'+f(y.d)+' × '+f(y.D)+' × '+f(y.B)+'</span></a>').join('');
+ const simHtml=l=>l.map(y=>'<a href="#lager='+y.id+'">'+esc(y.n)+(dimTxt(y)?' '+dimTxt(y):'')+' · '+esc(y.m)+'</a>').join('');
  const isRing=x.d!=null&&x.D!=null&&x.B!=null&&!['V-snaren','Lineaire techniek'].includes(x.g);
  $('lzDetail').innerHTML=
  '<button class="lz-back" type="button" id="lzBack">‹ Terug naar zoeken</button>'+
@@ -805,7 +805,7 @@ function detail(x){try{window.EbeleRecent&&EbeleRecent.add({id:"lager-"+x.id,lab
 const ckey=y=>{let s=String(y.n).toUpperCase().replace(/\s*\([^)]*\)/g,'').trim();if(y.m==='FAG')s=s.replace(/^([0-9A-Z]+?)-C(?=-|$)/,'$1');return s.replace(/[^0-9A-Z]/g,'');};let KMAP=null;const sameType=x=>{if(!KMAP){KMAP=new Map();DATA.forEach(y=>{const k=ckey(y);if(!KMAP.has(k))KMAP.set(k,[]);KMAP.get(k).push(y);});}const k=ckey(x);return (KMAP.get(k)||[]).filter(y=>y.id!==x.id&&y.m!==x.m).slice(0,8);};
 const VLC={"VL0241": "Isolerende coating op de buitenring, standaarduitvoering", "VL0244": "Isolerende coating op de buitenring, zwaardere isolatie-uitvoering", "VL0246": "Isolerende coating op de buitenring, geavanceerde isolatie-uitvoering", "VL2071": "Isolerende coating op de binnenring, standaarduitvoering", "VL2074": "Isolerende coating op de binnenring, zwaardere isolatie-uitvoering", "VL2076": "Isolerende coating op de binnenring, geavanceerde isolatie-uitvoering"};const vlOf=n=>{const m=String(n).toUpperCase().match(/VL(0241|0244|0246|2071|2074|2076)/);return m?VLC['VL'+m[1]]+' ('+m[0]+')':null;};
 function route(){const m=location.hash.match(/lager=([^&]+)/);const x=m&&byId[decodeURIComponent(m[1])];
- $('lzList').hidden=!!x;$('lzDetail').hidden=!x;if(x){detail(x);document.title=x.n+' '+x.m+(dimTxt(x)?' – '+dimTxt(x):'')+' — Ebele Schiedam';window.scrollTo(0,0);}else{document.title='Lagers zoeken — Ebele Schiedam';}}
+ $('lzList').hidden=!!x;$('lzDetail').hidden=!x;if(x){detail(x);document.title=x.n+(dimTxt(x)?' '+dimTxt(x):'')+' '+x.m+' — Ebele Schiedam';window.scrollTo(0,0);}else{document.title='Lagers zoeken — Ebele Schiedam';}}
 window.addEventListener('hashchange',route);
 const p=new URLSearchParams(location.search);if(p.get('q'))$('fq').value=p.get('q');
 ['d','D','B'].forEach(k=>{const v=p.get(k);if(v)$('f'+k).value=v;});if(p.get('tol'))$('ft').checked=true;

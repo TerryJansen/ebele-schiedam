@@ -66,7 +66,7 @@
     ".es-r img{width:36px;height:36px;border-radius:5px;background:#fff;object-fit:cover;flex:none;border:1px solid #e3e6ee;transition:transform .15s ease}",
     ".es-r:hover img{transform:scale(1.06)}",
     ".es-r .es-nm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}",
-    ".es-r .es-nm .es-dim{font-weight:500;color:#5f6380;font-size:.88em;margin-left:6px;white-space:nowrap}",
+    ".es-r .es-nm .es-dim{font:inherit;color:inherit;white-space:nowrap}",
     ".es-r b{font-size:.86rem;font-weight:600;overflow-wrap:break-word;hyphens:auto}",
     ".es-r small{font-size:.72rem;color:#5a5f7d;font-weight:500}",
     ".es-r.es-all b{color:#0057da}.es-r.es-all{background:#f3f7ff}",
@@ -256,7 +256,7 @@
         var t = J.T[r[3]];
         var vs = J.G[t[2]] && J.G[t[2]][0] === "V-snaren";
         var p = { n: r[1], m: J.M[r[2]], t: t[L], u: (vs ? "v-snaren-zoeken.html#art=" : "lagers-zoeken.html#lager=") + r[0], i: "img/zoek/" + t[3] + ".webp", art: 1 };
-        if (r[4] && r[5] && r[6]) p.s = f(r[4]) + " \u00d7 " + f(r[5]) + " \u00d7 " + f(r[6]) + " mm";
+        if (r[4] && r[5] && r[6]) p.s = f(r[4]) + "x" + f(r[5]) + "x" + f(r[6]);
         p._c = norm(p.n).replace(/ /g, ""); p._h = norm(p.n + " " + p.m + " " + p.t);
         arts.push(p);
       });
@@ -326,7 +326,7 @@
     });
     return '<a class="es-r" style="--i:' + (idx || 0) + '" href="' + esc(pageUrl(p.u)) + '">' +
       '<img src="' + esc(imgSrc(p)) + '" alt="" decoding="async">' +
-      '<span class="es-nm"><b>' + name + (p.art && p.s ? ' <span class="es-dim">' + esc(p.s) + '</span>' : '') + '</b>' + (p.art ? '<small>' + esc(p.t + " · " + p.m) + '</small>' : (showCat ? '<small>' + esc(p.c) + '</small>' : '')) +
+      '<span class="es-nm"><b>' + name + (p.art && p.s ? ' <span class="es-dim">' + esc(String(p.s).replace(/\s*\u00d7\s*/g, "x").replace(/\s*mm$/, "")) + '</span>' : '') + '</b>' + (p.art ? '<small>' + esc(p.t + " · " + p.m) + '</small>' : (showCat ? '<small>' + esc(p.c) + '</small>' : '')) +
       (p.art ? '' : '<em>' + T("Op voorraad", "In stock") + '</em>') + '</span>' +
       '</a>';
   }
