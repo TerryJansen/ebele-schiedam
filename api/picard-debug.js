@@ -14,7 +14,7 @@ function shape(v, depth = 0) {
 export default async function handler(req, res) {
   const id = String((req.query && req.query.id) || "10014826").replace(/\D/g, "");
   try {
-    const r = await fetch(`http://stock.picard.de/info/json/${id}`, { headers: { accept: "application/json" } });
+    const r = await fetch(`http://stock.picard.de/info/json/${id}`, { headers: { accept: "application/json", authorization: "Basic " + Buffer.from(`${process.env.PICARD_USER || ""}:${process.env.PICARD_PASS || ""}`).toString("base64") } });
     const text = await r.text();
     let out;
     try { out = { status: r.status, contentType: r.headers.get("content-type"), shape: shape(JSON.parse(text)) }; }
