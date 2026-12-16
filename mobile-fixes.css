@@ -325,3 +325,6 @@ section.pickup-bar{background:#fff;border-bottom:1px solid #e3e6ee;padding:0;mar
   .pk-item div > span{display:none}
   .pk-call{grid-column:1/-1;height:40px}
 }
+
+/* Onderbalk footer altijd zichtbaar (scroll-animatie kwam hier niet op gang onderaan de pagina) */
+body footer .foot-in .anim,body footer .foot-in.anim{opacity:1 !important;transform:none !important}
