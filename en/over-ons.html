@@ -195,6 +195,15 @@ footer{background:var(--navy);color:#8d92bd;padding:34px 20px;font-size:.84rem;b
 .nav-links a:not(.cta)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;border-radius:2px;background:var(--cyan);transition:width .22s ease}
 .nav-links a:not(.cta):hover::after{width:100%}
 /* Over ons */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(4,5,47,.12);background:#e9ecf3}
+.gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:.95rem;background:linear-gradient(transparent,rgba(4,5,47,.78))}
+.gal-h{margin-top:56px;font-size:clamp(1.3rem,2.6vw,1.7rem)}
+.gal-h+.gal{margin-top:18px}
+@media(max-width:820px){.gal{grid-template-columns:1fr}.gal img{aspect-ratio:4/3}}
+
 .story{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
 .story .photos{position:relative}
 .story .photos .main{border-radius:16px;box-shadow:0 18px 40px rgba(4,5,47,.16);width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -413,7 +422,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="story">
       <div class="photos">
-        <img class="main" src="img/gebouw.jpg" alt="The Ebele Schiedam bv building on the Minervaweg" loading="lazy">
+        <img class="main" src="img/over-ons-pand.webp" alt="The Ebele Schiedam bv building on the Minervaweg" width="1100" height="825">
       </div>
       <div class="storytext">
         <h2>Your trusted address for quality products</h2>
@@ -436,6 +445,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Short lines of communication</h3>
         <p>You always speak to a professional. Fast response and fast delivery.</p>
       </div>
+    </div>
+
+    <h2 class="gal-h">Take a look inside</h2>
+    <div class="gal">
+      <figure><img src="img/over-ons-gevel.webp" alt="Entrance of Ebele Schiedam at Minervaweg 27" loading="lazy"><figcaption>Our entrance at Minervaweg 27</figcaption></figure>
+      <figure><img src="img/over-ons-magazijn-lagers.webp" alt="Warehouse with SKF, FAG and NSK bearings" loading="lazy"><figcaption>Thousands of bearings in stock</figcaption></figure>
+      <figure><img src="img/over-ons-magazijn-oringen.webp" alt="Warehouse with bins of O-rings in every size" loading="lazy"><figcaption>O-rings and seals in every size</figcaption></figure>
     </div>
   </div>
 </section>
