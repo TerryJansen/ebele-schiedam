@@ -54,7 +54,7 @@
     return { label: l[0], sub: sub, desc: [l[0], l[1], l[2], dims(l)].filter(Boolean).join(" — "), img: thumb(l[6]), cat: l[7], qty: 1 };
   }
   function fromProduct(p) {
-    return { label: p[0], sub: p[1], desc: p[0] + " (" + p[1] + ")", img: thumb(p[2]), cat: p[1], qty: 1 };
+    return { label: p[0], sub: p[4] || p[1], desc: p[0] + " (" + (p[4] || p[1]) + ")", img: thumb(p[2]), cat: p[1], qty: 1 };
   }
   function fromText(t) {
     return { label: t, sub: T("Eigen omschrijving", "Own description"), desc: t, img: "", cat: "", qty: 1, free: true };
@@ -306,7 +306,9 @@
       data.l.forEach(function (l) { if (!hit && compact(l[0] + l[1]) === cp) hit = l; });
       if (!hit) data.l.forEach(function (l) { if (!hit && compact(l[0]) === cp) hit = l; });
     }
-    var item = hit ? fromLager(hit) : fromText(p);
+    var prod = null;
+    if (data && !hit) data.p.forEach(function (x) { if (!prod && compact(x[0]) === compact(p)) prod = x; });
+    var item = hit ? fromLager(hit) : prod ? fromProduct(prod) : fromText(p);
     if (lines.some(function (l) { return l.desc === item.desc || l.label === item.label; })) return;
     var empty = lines.length === 1 && !lines[0].label;
     if (empty) lines = [];

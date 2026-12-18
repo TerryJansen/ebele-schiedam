@@ -269,7 +269,7 @@
     if (loading) return loading;
     loading = fetch(base + (EN ? "search-index.en.json" : "search-index.json")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       d.items.forEach(function (p) { p._n = norm(p.n); p._k = norm(p.k + " " + p.c); });
-      (d.arts || []).forEach(function (p) { p.art = 1; p._c = norm(p.n).replace(/ /g, ""); p._h = norm(p.n + " " + p.m + " " + p.t); });
+      (d.arts || []).forEach(function (p) { p.art = 1; p._c = norm(p.n).replace(/ /g, ""); p._h = norm(p.n + " " + p.m + " " + p.t); if (p.impa) p._h += " impa " + p.impa + " " + p._c + " " + norm(p.d); });
       data = d;
       buildCats();
       loadBig(d);
@@ -326,8 +326,8 @@
     });
     return '<a class="es-r" style="--i:' + (idx || 0) + '" href="' + esc(pageUrl(p.u)) + '">' +
       '<img src="' + esc(imgSrc(p)) + '" alt="" decoding="async">' +
-      '<span class="es-nm"><b>' + name + (p.art && p.s ? ' <span class="es-dim">' + esc(String(p.s).replace(/\s*\u00d7\s*/g, "x").replace(/\s*mm$/, "")) + '</span>' : '') + '</b>' + (p.art ? '<small>' + esc(p.t + " · " + p.m) + '</small>' : (showCat ? '<small>' + esc(p.c) + '</small>' : '')) +
-      (p.art ? '' : '<em>' + T("Op voorraad", "In stock") + '</em>') + '</span>' +
+      '<span class="es-nm"><b>' + name + (p.art && p.s ? ' <span class="es-dim">' + esc(String(p.s).replace(/\s*\u00d7\s*/g, "x").replace(/\s*mm$/, "")) + '</span>' : '') + '</b>' + (p.art ? '<small>' + esc(p.impa ? "IMPA " + p.impa + " · " + p.t : p.t + " · " + p.m) + '</small>' : (showCat ? '<small>' + esc(p.c) + '</small>' : '')) +
+      (p.art || p.ns ? '' : '<em>' + T("Op voorraad", "In stock") + '</em>') + '</span>' +
       '</a>';
   }
 
@@ -451,6 +451,22 @@
     var series = order.length > 1 && all.length > 6 ? order.map(function (k) { return { k: k.toUpperCase(), n: ser[k].length }; }) : [];
     return { list: list, total: all.length, all: all, series: series.slice(0, 8) };
   }
+  // Loctite: zoeken op IMPA-code, typenummer (243) of "loctite ..."; weak = alleen gevonden op omschrijving
+  function loctiteHits(arts, q, terms) {
+    var qc = norm(q).replace(/ /g, ""), words = norm(q).split(" "), strong = [], weak = [];
+    if (qc.length < 2) return { strong: strong, weak: weak };
+    arts.forEach(function (p) {
+      var every = terms.every(function (t) { return p._h.indexOf(t) > -1; }), s = 0;
+      if (p.impa === qc || "impa" + p.impa === qc || p.lt === qc) s = 100;
+      else if (qc.length >= 4 && (p._c.indexOf(qc) === 0 || p.impa.indexOf(qc) === 0 || ("impa" + p.impa).indexOf(qc) === 0)) s = 60;
+      else if (words.length > 1 && every && (words[0] === p.lt || words.indexOf("loctite") > -1 || words.indexOf("impa") > -1)) s = 40;
+      if (s) strong.push({ p: p, s: s });
+      else if (qc.length >= 5 && every && !/^[\d ]+$/.test(norm(q))) weak.push({ p: p, s: 20 });
+    });
+    strong.sort(function (a, b) { return b.s - a.s; });
+    return { strong: strong, weak: weak };
+  }
+
   // Rij "Bekijk alle ..." als er meer artikelen zijn dan we tonen
   function allRow(q, r, idx) {
     var pages = {};
@@ -485,8 +501,20 @@
         .filter(function (h) { return h.s > 0; })
         .sort(function (a, b) { return b.s - a.s; })
         .slice(0, 8);
-      var ar = artHits(d.arts || [], q, terms), arts = ar.list;
+      var ar = artHits((d.arts || []).filter(function (p) { return !p.impa; }), q, terms), arts = ar.list;
       var more = ar.total > arts.length;
+      var lh = loctiteHits((d.arts || []).filter(function (p) { return p.impa; }), q, terms);
+      var lo = lh.strong.length || hits.length ? lh.strong : lh.weak;
+      if (lo.length && !ar.total) {
+        ar = { list: lo.slice(0, 6), total: lo.length, all: lo, series: [] };
+        arts = ar.list;
+        more = ar.total > arts.length;
+      } else if (lo.length) {
+        // zowel lagers als Loctite: lagers die met het nummer beginnen eerst, anders Loctite eerst
+        var two = lo.slice(0, 2), rest = arts.slice(0, 6 - two.length);
+        more = ar.total > rest.length;
+        arts = arts[0].s >= 60 ? rest.concat(two) : two.concat(rest);
+      }
       if (arts.length) hits = hits.slice(0, /\d/.test(q) ? 3 : 4);
       var all = arts.concat(hits);
       var key = q.length > 1 ? (fuzzy ? "~" : "") + ar.total + "|" + all.map(function (h) { return h.p.u; }).join("|") : "";

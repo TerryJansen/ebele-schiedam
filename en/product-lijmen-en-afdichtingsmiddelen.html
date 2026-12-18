@@ -313,6 +313,33 @@ footer{background:var(--navy);color:#8d92bd;font-size:.86rem}
 .btn-ghost:hover,.btn-ghost:focus-visible{color:var(--navy);background:#dfe2ea;border-color:var(--navy)}
 .hero .btn-ghost,.assort .btn-ghost,.side-card .btn-ghost,.cta-band .btn-ghost{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.78)}
 .hero .btn-ghost:hover,.hero .btn-ghost:focus-visible,.assort .btn-ghost:hover,.assort .btn-ghost:focus-visible,.side-card .btn-ghost:hover,.side-card .btn-ghost:focus-visible,.cta-band .btn-ghost:hover,.cta-band .btn-ghost:focus-visible{color:#fff;background:rgba(0,183,243,.28)}
+
+/* ——— LOCTITE-LIJST ——— */
+.lc{background:#fff;border-top:1px solid var(--line)}
+.lc .anim{opacity:1;transform:none;transition:none}
+.lc h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.lc-find{display:block;font-weight:600;color:var(--navy);margin:0 0 18px;max-width:560px}
+.lc-find input{display:block;width:100%;margin-top:6px;height:52px;padding:0 16px;font:500 16px Montserrat,system-ui,sans-serif;color:var(--navy);background:#fff;border:1.5px solid #b9c0cf;border-radius:10px}
+.lc-jump{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.lc-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--navy);font-weight:600;font-size:.92rem;line-height:1.3;text-decoration:none}
+.lc-jump a:hover{border-color:var(--blue);color:var(--blue)}
+.lc-g{padding-top:36px;scroll-margin-top:80px}
+.lc-g h3{font-size:1.3rem;font-weight:700}
+.lc-g>p{color:var(--muted);margin:2px 0 14px}
+.lc-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc-l li{display:flex;align-items:center;gap:14px;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;scroll-margin-top:110px}
+.lc-l li::before{display:none}
+.lc-l li:target{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,87,218,.16);background:#f3f7ff}
+.lc-t{flex:1;min-width:0;line-height:1.45}
+.lc-t b,.lc-t span{display:block}
+.lc-t b{font-size:1.05rem;color:var(--navy)}
+.lc-t .im{font-weight:600;color:var(--blue);font-size:.95rem}
+.lc-t .ds{color:var(--muted);font-size:.9rem}
+.lc-o{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--cyan);color:var(--navy);font-weight:600;font-size:.9rem;text-decoration:none}
+.lc-o:hover{filter:brightness(1.1)}
+.lc [hidden]{display:none!important}
+.lc-no{padding:24px 0 0}
+@media(max-width:820px){.lc-l{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="mobile-fixes.css">
 <script src="mobile-fixes.js" defer></script>
@@ -424,6 +451,122 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<section class="lc" id="assortiment">
+  <div class="wrap">
+    <h2>Loctite range</h2>
+    <label class="lc-find" for="lc-q">Search by Loctite number or IMPA code<input id="lc-q" type="search" maxlength="60" autocomplete="off" placeholder="E.g. 243 or 812844"></label>
+    <nav class="lc-jump" aria-label="Loctite groups">
+      <a href="en/product-lijmen-en-afdichtingsmiddelen.html#schroefdraadborging">Threadlockers</a>
+      <a href="en/product-lijmen-en-afdichtingsmiddelen.html#snellijmen">Instant adhesives</a>
+      <a href="en/product-lijmen-en-afdichtingsmiddelen.html#afdichting">Gasket &amp; thread sealants</a>
+      <a href="en/product-lijmen-en-afdichtingsmiddelen.html#cilindrische-bevestiging">Retaining compounds</a>
+      <a href="en/product-lijmen-en-afdichtingsmiddelen.html#metaalreparatie">Metal repair, emergency repair &amp; maintenance</a>
+    </nav>
+    <div class="lc-g" id="schroefdraadborging">
+      <h3>Threadlockers</h3>
+      <p>Keeps nuts and bolts from vibrating loose.</p>
+      <ul class="lc-l">
+        <li id="impa-812751"><div class="lc-t"><b>Loctite 222 – 50 ml</b><span class="im">IMPA 812751</span><span class="ds">Low strength (purple)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20222%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 222 – 50 ml">Quote</a></li>
+        <li id="impa-812752"><div class="lc-t"><b>Loctite 242 – 50 ml</b><span class="im">IMPA 812752</span><span class="ds">Medium strength (blue)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20242%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 242 – 50 ml">Quote</a></li>
+        <li id="impa-812844"><div class="lc-t"><b>Loctite 243 – 50 ml</b><span class="im">IMPA 812844</span><span class="ds">Medium strength, oil resistant (blue)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20243%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 243 – 50 ml">Quote</a></li>
+        <li id="impa-812845"><div class="lc-t"><b>Loctite 243 – 250 ml</b><span class="im">IMPA 812845</span><span class="ds">Medium strength, oil resistant (blue)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20243%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 243 – 250 ml">Quote</a></li>
+        <li id="impa-812811"><div class="lc-t"><b>Loctite 248 – 19 g</b><span class="im">IMPA 812811</span><span class="ds">Medium strength, stick</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20248%20%E2%80%93%2019%20g" aria-label="Request a quote for Loctite 248 – 19 g">Quote</a></li>
+        <li id="impa-812753"><div class="lc-t"><b>Loctite 262 – 50 ml</b><span class="im">IMPA 812753</span><span class="ds">High strength (red)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20262%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 262 – 50 ml">Quote</a></li>
+        <li id="impa-812846"><div class="lc-t"><b>Loctite 263 – 50 ml</b><span class="im">IMPA 812846</span><span class="ds">High strength, oil resistant (red)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20263%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 263 – 50 ml">Quote</a></li>
+        <li id="impa-812847"><div class="lc-t"><b>Loctite 263 – 250 ml</b><span class="im">IMPA 812847</span><span class="ds">High strength, oil resistant (red)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20263%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 263 – 250 ml">Quote</a></li>
+        <li id="impa-812812"><div class="lc-t"><b>Loctite 268 – 19 g</b><span class="im">IMPA 812812</span><span class="ds">High strength, stick</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20268%20%E2%80%93%2019%20g" aria-label="Request a quote for Loctite 268 – 19 g">Quote</a></li>
+        <li id="impa-812764"><div class="lc-t"><b>Loctite 270 – 250 ml</b><span class="im">IMPA 812764</span><span class="ds">High strength (green)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20270%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 270 – 250 ml">Quote</a></li>
+        <li id="impa-812754"><div class="lc-t"><b>Loctite 271 – 50 ml</b><span class="im">IMPA 812754</span><span class="ds">High strength (red)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20271%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 271 – 50 ml">Quote</a></li>
+        <li id="impa-812784"><div class="lc-t"><b>Loctite 271 – 250 ml</b><span class="im">IMPA 812784</span><span class="ds">High strength (red)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20271%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 271 – 250 ml">Quote</a></li>
+        <li id="impa-812755"><div class="lc-t"><b>Loctite 277 – 50 ml</b><span class="im">IMPA 812755</span><span class="ds">High strength, large threads</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20277%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 277 – 50 ml">Quote</a></li>
+        <li id="impa-812785"><div class="lc-t"><b>Loctite 277 – 250 ml</b><span class="im">IMPA 812785</span><span class="ds">High strength, large threads</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20277%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 277 – 250 ml">Quote</a></li>
+        <li id="impa-812756"><div class="lc-t"><b>Loctite 290 – 50 ml</b><span class="im">IMPA 812756</span><span class="ds">Wicking / locking after assembly (green)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20290%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 290 – 50 ml">Quote</a></li>
+        <li id="impa-812786"><div class="lc-t"><b>Loctite 290 – 250 ml</b><span class="im">IMPA 812786</span><span class="ds">Wicking / locking after assembly (green)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20290%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 290 – 250 ml">Quote</a></li>
+      </ul>
+    </div>
+    <div class="lc-g" id="snellijmen">
+      <h3>Instant adhesives</h3>
+      <p>Cyanoacrylates for fast bonding of metal, rubber and plastic.</p>
+      <ul class="lc-l">
+        <li id="impa-812787"><div class="lc-t"><b>Loctite 401 – 20 g</b><span class="im">IMPA 812787</span><span class="ds">General purpose instant adhesive</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20401%20%E2%80%93%2020%20g" aria-label="Request a quote for Loctite 401 – 20 g">Quote</a></li>
+        <li id="impa-812788"><div class="lc-t"><b>Loctite 401 – 50 g</b><span class="im">IMPA 812788</span><span class="ds">General purpose instant adhesive</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20401%20%E2%80%93%2050%20g" aria-label="Request a quote for Loctite 401 – 50 g">Quote</a></li>
+        <li id="impa-812840"><div class="lc-t"><b>Loctite 406 – 50 g</b><span class="im">IMPA 812840</span><span class="ds">Instant adhesive for rubber and plastic</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20406%20%E2%80%93%2050%20g" aria-label="Request a quote for Loctite 406 – 50 g">Quote</a></li>
+        <li id="impa-812779"><div class="lc-t"><b>Loctite 454 – 3 g</b><span class="im">IMPA 812779</span><span class="ds">General purpose instant adhesive gel (non-drip)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20454%20%E2%80%93%203%20g" aria-label="Request a quote for Loctite 454 – 3 g">Quote</a></li>
+        <li id="impa-812789"><div class="lc-t"><b>Loctite 454 – 20 g</b><span class="im">IMPA 812789</span><span class="ds">General purpose instant adhesive gel (non-drip)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20454%20%E2%80%93%2020%20g" aria-label="Request a quote for Loctite 454 – 20 g">Quote</a></li>
+        <li id="impa-812818"><div class="lc-t"><b>Loctite 480 – 20 g</b><span class="im">IMPA 812818</span><span class="ds">Impact resistant black instant adhesive</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20480%20%E2%80%93%2020%20g" aria-label="Request a quote for Loctite 480 – 20 g">Quote</a></li>
+        <li id="impa-812758"><div class="lc-t"><b>Loctite 495 – 20 g</b><span class="im">IMPA 812758</span><span class="ds">General instant adhesive (low viscosity)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20495%20%E2%80%93%2020%20g" aria-label="Request a quote for Loctite 495 – 20 g">Quote</a></li>
+        <li id="impa-812759"><div class="lc-t"><b>Loctite 496 – 20 g</b><span class="im">IMPA 812759</span><span class="ds">Instant adhesive specifically for metals</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20496%20%E2%80%93%2020%20g" aria-label="Request a quote for Loctite 496 – 20 g">Quote</a></li>
+        <li id="impa-812800"><div class="lc-t"><b>Loctite 3090 – 10 g</b><span class="im">IMPA 812800</span><span class="ds">2-component gap-filling instant adhesive</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203090%20%E2%80%93%2010%20g" aria-label="Request a quote for Loctite 3090 – 10 g">Quote</a></li>
+      </ul>
+    </div>
+    <div class="lc-g" id="afdichting">
+      <h3>Gasket &amp; thread sealants</h3>
+      <p>For flanges, gasket surfaces and threads.</p>
+      <ul class="lc-l">
+        <li id="impa-812849"><div class="lc-t"><b>Loctite 55 – 150 m</b><span class="im">IMPA 812849</span><span class="ds">Thread sealing cord</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%2055%20%E2%80%93%20150%20m" aria-label="Request a quote for Loctite 55 – 150 m">Quote</a></li>
+        <li id="impa-812760"><div class="lc-t"><b>Loctite 504 – 50 ml</b><span class="im">IMPA 812760</span><span class="ds">Gasketing sealant (Gasket Eliminator)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20504%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 504 – 50 ml">Quote</a></li>
+        <li id="impa-812761"><div class="lc-t"><b>Loctite 504 – 250 ml</b><span class="im">IMPA 812761</span><span class="ds">Gasketing sealant (Gasket Eliminator)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20504%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 504 – 250 ml">Quote</a></li>
+        <li id="impa-812790"><div class="lc-t"><b>Loctite 515 – 50 ml</b><span class="im">IMPA 812790</span><span class="ds">Gasketing sealant, flexible</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20515%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 515 – 50 ml">Quote</a></li>
+        <li id="impa-812791"><div class="lc-t"><b>Loctite 515 – 300 ml</b><span class="im">IMPA 812791</span><span class="ds">Gasketing sealant, flexible</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20515%20%E2%80%93%20300%20ml" aria-label="Request a quote for Loctite 515 – 300 ml">Quote</a></li>
+        <li id="impa-812813"><div class="lc-t"><b>Loctite 518 – 25 ml</b><span class="im">IMPA 812813</span><span class="ds">Gasketing sealant (incl. aluminium flanges)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20518%20%E2%80%93%2025%20ml" aria-label="Request a quote for Loctite 518 – 25 ml">Quote</a></li>
+        <li id="impa-812814"><div class="lc-t"><b>Loctite 518 – 50 ml</b><span class="im">IMPA 812814</span><span class="ds">Gasketing sealant (incl. aluminium flanges)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20518%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 518 – 50 ml">Quote</a></li>
+        <li id="impa-812834"><div class="lc-t"><b>Loctite 5188 – 300 ml</b><span class="im">IMPA 812834</span><span class="ds">Highly flexible gasketing sealant</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%205188%20%E2%80%93%20300%20ml" aria-label="Request a quote for Loctite 5188 – 300 ml">Quote</a></li>
+        <li id="impa-812748"><div class="lc-t"><b>Loctite 542 – 50 ml</b><span class="im">IMPA 812748</span><span class="ds">Hydraulic thread sealant</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20542%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 542 – 50 ml">Quote</a></li>
+        <li id="impa-812824"><div class="lc-t"><b>Loctite 567 – 250 ml</b><span class="im">IMPA 812824</span><span class="ds">Thread sealant (high temperature)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20567%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 567 – 250 ml">Quote</a></li>
+        <li id="impa-812762"><div class="lc-t"><b>Loctite 572 – 50 ml</b><span class="im">IMPA 812762</span><span class="ds">Thread sealant (slow curing)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20572%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 572 – 50 ml">Quote</a></li>
+        <li id="impa-812794"><div class="lc-t"><b>Loctite 572 – 250 ml</b><span class="im">IMPA 812794</span><span class="ds">Thread sealant (slow curing)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20572%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 572 – 250 ml">Quote</a></li>
+        <li id="impa-812835"><div class="lc-t"><b>Loctite 574 – 50 ml</b><span class="im">IMPA 812835</span><span class="ds">Gasketing sealant for rigid flanges</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20574%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 574 – 50 ml">Quote</a></li>
+        <li id="impa-812836"><div class="lc-t"><b>Loctite 574 – 250 ml</b><span class="im">IMPA 812836</span><span class="ds">Gasketing sealant for rigid flanges</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20574%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 574 – 250 ml">Quote</a></li>
+        <li id="impa-812749"><div class="lc-t"><b>Loctite 577 – 50 ml</b><span class="im">IMPA 812749</span><span class="ds">General purpose thread sealant</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20577%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 577 – 50 ml">Quote</a></li>
+        <li id="impa-812795"><div class="lc-t"><b>Loctite 577 – 250 ml</b><span class="im">IMPA 812795</span><span class="ds">General purpose thread sealant</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20577%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 577 – 250 ml">Quote</a></li>
+        <li id="impa-812837"><div class="lc-t"><b>Loctite 587 – 70 ml</b><span class="im">IMPA 812837</span><span class="ds">Blue silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20587%20%E2%80%93%2070%20ml" aria-label="Request a quote for Loctite 587 – 70 ml">Quote</a></li>
+        <li id="impa-812838"><div class="lc-t"><b>Loctite 587 – 190 ml</b><span class="im">IMPA 812838</span><span class="ds">Blue silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20587%20%E2%80%93%20190%20ml" aria-label="Request a quote for Loctite 587 – 190 ml">Quote</a></li>
+        <li id="impa-812839"><div class="lc-t"><b>Loctite 587 – 300 ml</b><span class="im">IMPA 812839</span><span class="ds">Blue silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20587%20%E2%80%93%20300%20ml" aria-label="Request a quote for Loctite 587 – 300 ml">Quote</a></li>
+        <li id="impa-812841"><div class="lc-t"><b>Loctite 598 – 70 ml</b><span class="im">IMPA 812841</span><span class="ds">Black silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20598%20%E2%80%93%2070%20ml" aria-label="Request a quote for Loctite 598 – 70 ml">Quote</a></li>
+        <li id="impa-812842"><div class="lc-t"><b>Loctite 598 – 190 ml</b><span class="im">IMPA 812842</span><span class="ds">Black silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20598%20%E2%80%93%20190%20ml" aria-label="Request a quote for Loctite 598 – 190 ml">Quote</a></li>
+        <li id="impa-812843"><div class="lc-t"><b>Loctite 598 – 300 ml</b><span class="im">IMPA 812843</span><span class="ds">Black silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20598%20%E2%80%93%20300%20ml" aria-label="Request a quote for Loctite 598 – 300 ml">Quote</a></li>
+        <li id="impa-812792"><div class="lc-t"><b>Loctite 5699 – 80 / 95 g</b><span class="im">IMPA 812792</span><span class="ds">Grey silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%205699%20%E2%80%93%2080%20/%2095%20g" aria-label="Request a quote for Loctite 5699 – 80 / 95 g">Quote</a></li>
+        <li id="impa-812793"><div class="lc-t"><b>Loctite 5699 – 300 ml</b><span class="im">IMPA 812793</span><span class="ds">Grey silicone gasketing sealant (RTV)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%205699%20%E2%80%93%20300%20ml" aria-label="Request a quote for Loctite 5699 – 300 ml">Quote</a></li>
+      </ul>
+    </div>
+    <div class="lc-g" id="cilindrische-bevestiging">
+      <h3>Retaining compounds</h3>
+      <p>For fixing bearings, bushes and shafts.</p>
+      <ul class="lc-l">
+        <li id="impa-812763"><div class="lc-t"><b>Loctite 601 – 50 ml</b><span class="im">IMPA 812763</span><span class="ds">High strength, small gaps</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20601%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 601 – 50 ml">Quote</a></li>
+        <li id="impa-812796"><div class="lc-t"><b>Loctite 603 – 50 ml</b><span class="im">IMPA 812796</span><span class="ds">High strength, oil tolerant</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20603%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 603 – 50 ml">Quote</a></li>
+        <li id="impa-812797"><div class="lc-t"><b>Loctite 603 – 250 ml</b><span class="im">IMPA 812797</span><span class="ds">High strength, oil tolerant</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20603%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 603 – 250 ml">Quote</a></li>
+        <li id="impa-812826"><div class="lc-t"><b>Loctite 620 – 50 ml</b><span class="im">IMPA 812826</span><span class="ds">High temperature resistance (up to 230°C)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20620%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 620 – 50 ml">Quote</a></li>
+        <li id="impa-812827"><div class="lc-t"><b>Loctite 620 – 250 ml</b><span class="im">IMPA 812827</span><span class="ds">High temperature resistance (up to 230°C)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20620%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 620 – 250 ml">Quote</a></li>
+        <li id="impa-812828"><div class="lc-t"><b>Loctite 638 – 50 ml</b><span class="im">IMPA 812828</span><span class="ds">High strength, larger gaps (up to 0.25 mm)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20638%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 638 – 50 ml">Quote</a></li>
+        <li id="impa-812829"><div class="lc-t"><b>Loctite 638 – 250 ml</b><span class="im">IMPA 812829</span><span class="ds">High strength, larger gaps (up to 0.25 mm)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20638%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 638 – 250 ml">Quote</a></li>
+        <li id="impa-812750"><div class="lc-t"><b>Loctite 648 – 50 ml</b><span class="im">IMPA 812750</span><span class="ds">High strength, high temperature</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20648%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 648 – 50 ml">Quote</a></li>
+        <li id="impa-812798"><div class="lc-t"><b>Loctite 648 – 250 ml</b><span class="im">IMPA 812798</span><span class="ds">High strength, high temperature</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20648%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 648 – 250 ml">Quote</a></li>
+        <li id="impa-812830"><div class="lc-t"><b>Loctite 660 – 50 ml</b><span class="im">IMPA 812830</span><span class="ds">Quick Metal (restores worn fits)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20660%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 660 – 50 ml">Quote</a></li>
+        <li id="impa-812831"><div class="lc-t"><b>Loctite 680 – 50 ml</b><span class="im">IMPA 812831</span><span class="ds">High strength, medium viscosity</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20680%20%E2%80%93%2050%20ml" aria-label="Request a quote for Loctite 680 – 50 ml">Quote</a></li>
+        <li id="impa-812832"><div class="lc-t"><b>Loctite 680 – 250 ml</b><span class="im">IMPA 812832</span><span class="ds">High strength, medium viscosity</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%20680%20%E2%80%93%20250%20ml" aria-label="Request a quote for Loctite 680 – 250 ml">Quote</a></li>
+      </ul>
+    </div>
+    <div class="lc-g" id="metaalreparatie">
+      <h3>Metal repair, emergency repair &amp; maintenance</h3>
+      <p>For repairing metal and pipes, and for maintenance.</p>
+      <ul class="lc-l">
+        <li id="impa-812181"><div class="lc-t"><b>Loctite 3471 – 1 lb (454 g)</b><span class="im">IMPA 812181</span><span class="ds">Fixmaster Steel Putty (2-part steel putty)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203471%20%E2%80%93%201%20lb%20%28454%20g%29" aria-label="Request a quote for Loctite 3471 – 1 lb (454 g)">Quote</a></li>
+        <li id="impa-812182"><div class="lc-t"><b>Loctite 3471 – 4 lb (1.8 kg)</b><span class="im">IMPA 812182</span><span class="ds">Fixmaster Steel Putty (2-part steel putty)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203471%20%E2%80%93%204%20lb%20%281.8%20kg%29" aria-label="Request a quote for Loctite 3471 – 4 lb (1.8 kg)">Quote</a></li>
+        <li id="impa-812179"><div class="lc-t"><b>Loctite 3472 – 1 lb (454 g)</b><span class="im">IMPA 812179</span><span class="ds">Fixmaster Steel Liquid (pourable steel)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203472%20%E2%80%93%201%20lb%20%28454%20g%29" aria-label="Request a quote for Loctite 3472 – 1 lb (454 g)">Quote</a></li>
+        <li id="impa-812180"><div class="lc-t"><b>Loctite 3472 – 4 lb (1.8 kg)</b><span class="im">IMPA 812180</span><span class="ds">Fixmaster Steel Liquid (pourable steel)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203472%20%E2%80%93%204%20lb%20%281.8%20kg%29" aria-label="Request a quote for Loctite 3472 – 4 lb (1.8 kg)">Quote</a></li>
+        <li id="impa-812183"><div class="lc-t"><b>Loctite 3474 – 1 lb (454 g)</b><span class="im">IMPA 812183</span><span class="ds">Fixmaster Wear Resistant Putty</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203474%20%E2%80%93%201%20lb%20%28454%20g%29" aria-label="Request a quote for Loctite 3474 – 1 lb (454 g)">Quote</a></li>
+        <li id="impa-812177"><div class="lc-t"><b>Loctite 3475 – 1 lb (454 g)</b><span class="im">IMPA 812177</span><span class="ds">Fixmaster Aluminum Putty</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%203475%20%E2%80%93%201%20lb%20%28454%20g%29" aria-label="Request a quote for Loctite 3475 – 1 lb (454 g)">Quote</a></li>
+        <li id="impa-812175"><div class="lc-t"><b>Loctite 5075 – 2.5 cm x 4.27 m</b><span class="im">IMPA 812175</span><span class="ds">Self-fusing insulating and sealing tape</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%205075%20%E2%80%93%202.5%20cm%20x%204.27%20m" aria-label="Request a quote for Loctite 5075 – 2.5 cm x 4.27 m">Quote</a></li>
+        <li id="impa-450707"><div class="lc-t"><b>Loctite 8040 – 400 ml spray can</b><span class="im">IMPA 450707</span><span class="ds">Freeze &amp; Release (penetrating oil with freeze effect)</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%208040%20%E2%80%93%20400%20ml%20spray%20can" aria-label="Request a quote for Loctite 8040 – 400 ml spray can">Quote</a></li>
+        <li id="impa-812173"><div class="lc-t"><b>Loctite 96321 – 50 mm x 1.8 m</b><span class="im">IMPA 812173</span><span class="ds">Pipe Repair Kit</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%2096321%20%E2%80%93%2050%20mm%20x%201.8%20m" aria-label="Request a quote for Loctite 96321 – 50 mm x 1.8 m">Quote</a></li>
+        <li id="impa-812171"><div class="lc-t"><b>Loctite 1068255 – complete case</b><span class="im">IMPA 812171</span><span class="ds">Marine Maintenance &amp; Emergency Repair Kit</span></div><a class="lc-o" href="en/offerte.html?product=Loctite%201068255%20%E2%80%93%20complete%20case" aria-label="Request a quote for Loctite 1068255 – complete case">Quote</a></li>
+      </ul>
+    </div>
+    <p class="lc-no" id="lc-no" hidden>Not found. Call us on <a href="tel:+31104264354">+31 10 426 43 54</a> and we will look it up for you.</p>
+  </div>
+</section>
+
 </main>
 <footer>
   <div class="footer-main">
@@ -494,6 +637,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   };
   if(document.readyState==='complete') revealHero();
   else window.addEventListener('load',revealHero);
+})();
+</script>
+<script>
+// Loctite-lijst filteren op type, inhoud, omschrijving of IMPA-code
+(function(){
+  var inp=document.getElementById('lc-q'); if(!inp) return;
+  var none=document.getElementById('lc-no');
+  function n(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  var items=[].map.call(document.querySelectorAll('.lc-l li'),function(li){var t=n(li.querySelector('.lc-t').textContent+' '+li.closest('.lc-g').querySelector('h3').textContent);return {li:li,t:t+' '+t.replace(/[^a-z0-9]/g,'')};});
+  function run(){
+    var w=n(inp.value).split(/[^a-z0-9,.]+/).filter(Boolean),any=false;
+    items.forEach(function(o){var ok=w.every(function(x){return o.t.indexOf(x)>-1;});o.li.hidden=!ok;if(ok)any=true;});
+    document.querySelectorAll('.lc-g').forEach(function(g){g.hidden=!g.querySelector('li:not([hidden])');});
+    none.hidden=any;
+  }
+  inp.addEventListener('input',run);
+  var q=new URLSearchParams(location.search).get('q');
+  if(q&&!location.hash){inp.value=q.slice(0,60);run();document.getElementById('assortiment').scrollIntoView();}
+  window.addEventListener('hashchange',function(){if(inp.value){inp.value='';run();var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}});
 })();
 </script>
 <script src="search.js" defer></script>
