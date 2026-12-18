@@ -22,6 +22,9 @@
   var MAX_LINES = 25;
 
   var data = null;
+  var impa = [];
+  /* soort-nummers in impa-lagers.json (zelfde volgorde als T in artikelen.json) */
+  var impaTypes = EN ? {"0": ["Deep groove ball bearing", "groefkogellagers", "Ball bearings"], "1": ["Self-aligning ball bearing", "kogellagers", "Ball bearings"], "2": ["Angular contact ball bearing", "hoekcontactlagers", "Ball bearings"], "5": ["Cylindrical roller bearing", "cilinderlagers", "Roller bearings"], "6": ["Spherical roller bearing", "tonlagers", "Roller bearings"], "8": ["Tapered roller bearing", "kegellagers", "Roller bearings"], "11": ["Needle roller bearing", "naaldlagers", "Needle roller bearings"], "18": ["Thrust ball bearing", "taatslagers", "Axial bearings"]} : {"0": ["Groefkogellager", "groefkogellagers", "Kogellagers"], "1": ["Zelfinstellend kogellager", "kogellagers", "Kogellagers"], "2": ["Hoekcontactlager", "hoekcontactlagers", "Kogellagers"], "5": ["Cilinderlager", "cilinderlagers", "Rollagers"], "6": ["Tonlager", "tonlagers", "Rollagers"], "8": ["Kegellager", "kegellagers", "Rollagers"], "11": ["Naaldlager", "naaldlagers", "Naaldlagers"], "18": ["Axiaal kogellager", "taatslagers", "Axiale lagers"]};
   var lines = [];
 
   /* ---------- hulpfuncties ---------- */
@@ -74,6 +77,12 @@
         if (l[3] === a && l[4] === b && (c == null || l[5] === c)) hits.push({ s: 100, it: fromLager(l) });
       });
       return hits.slice(0, 8);
+    }
+    // IMPA-nummer van een lager (bijv. 770306)
+    var im = /^(?:impa)?(77\d{4})$/.exec(cq), ia = im && impa.filter(function (a) { return a[0] === im[1]; })[0];
+    if (ia) {
+      var ty = impaTypes[ia[2]];
+      return [{ s: 100, it: { label: ia[1], sub: "IMPA " + ia[0] + (ty ? " · " + ty[0] : ""), desc: ia[1] + " (IMPA " + ia[0] + ")", img: thumb(ty && ty[1]), cat: ty ? ty[2] : "", qty: 1 } }];
     }
     var words = nq.split(/\s+/).filter(Boolean);
     data.l.forEach(function (l) {
@@ -334,6 +343,7 @@
       var anchor = document.getElementById("ol-anchor");
       if (anchor) setTimeout(function () { anchor.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150);
     }
+    fetch("impa-lagers.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { impa = a; }).catch(function () {});
   }).catch(function () {
     // zonder productlijst werkt vrije tekst nog steeds
   });

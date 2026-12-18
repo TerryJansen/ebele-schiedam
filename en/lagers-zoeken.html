@@ -314,7 +314,7 @@ footer{background:var(--navy);color:#8d92bd;font-size:.86rem}
 .hero .btn-ghost,.assort .btn-ghost,.side-card .btn-ghost,.cta-band .btn-ghost{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.78)}
 .hero .btn-ghost:hover,.hero .btn-ghost:focus-visible,.assort .btn-ghost:hover,.assort .btn-ghost:focus-visible,.side-card .btn-ghost:hover,.side-card .btn-ghost:focus-visible,.cta-band .btn-ghost:hover,.cta-band .btn-ghost:focus-visible{color:#fff;background:rgba(0,183,243,.28)}
 .lz-dim{font:inherit;color:inherit;white-space:nowrap}.lz-h1dim{font:inherit;color:inherit;white-space:nowrap}</style>
-<link rel="stylesheet" href="mobile-fixes.css">
+<style>.lz .lz-im{display:block;color:var(--blue);font-weight:600}</style><link rel="stylesheet" href="mobile-fixes.css">
 <script src="mobile-fixes.js" defer></script>
 <script src="ebele-lager.js" defer></script>
 <style>
@@ -607,7 +607,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    </div>
   </div>
   <div class="lz-bar">
-   <div class="q"><label for="fq">Or search by bearing number</label><input class="lz-in" id="fq" type="search" placeholder="e.g. 6202 or 22210" autocomplete="off"></div>
+   <div class="q"><label for="fq">Or search by bearing number or IMPA number</label><input class="lz-in" id="fq" type="search" placeholder="e.g. 6202 or IMPA 770203" autocomplete="off"></div>
    <div><label for="fg">Type</label><select class="lz-sel" id="fg"></select></div>
    <div><label for="fm">Brand</label><select class="lz-sel" id="fm"></select></div>
    <button class="lz-reset" type="button" id="freset">Clear all</button>
@@ -628,9 +628,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 {const c=document.getElementById('lzCount');if(c)c.textContent=document.documentElement.lang==='en'?'Loading all products…':'Alle artikelen laden…';}
-fetch('artikelen.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(J=>{
+Promise.all([fetch('artikelen.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}),fetch('impa-lagers.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([J,IMPA])=>{
+/* IMPA-nummers: [code, type, soort, [artikel-id's]] */
+const IM={};IMPA.forEach(a=>a[3].forEach(id=>IM[id]=a[0]));
 const LG=document.documentElement.lang==='en'?1:0;
-const DATA=J.R.map(r=>{const t=J.T[r[3]];return {id:r[0],n:r[1],m:J.M[r[2]],g:J.G[t[2]][LG],t:t[LG],th:t[3],bi:t[4],d:r[4]||null,D:r[5]||null,B:r[6]||null,w:r[7]||null,q:r[8],r:r[9],a:r[10]?J.A[r[10]-1][LG]:null,c:r[11]?J.C[r[11]-1][LG]:null};});
+const DATA=J.R.map(r=>{const t=J.T[r[3]];return {id:r[0],im:IM[r[0]]||null,n:r[1],m:J.M[r[2]],g:J.G[t[2]][LG],t:t[LG],th:t[3],bi:t[4],d:r[4]||null,D:r[5]||null,B:r[6]||null,w:r[7]||null,q:r[8],r:r[9],a:r[10]?J.A[r[10]-1][LG]:null,c:r[11]?J.C[r[11]-1][LG]:null};});
 const ORDER=J.G.map(g=>g[LG]);
 const $=id=>document.getElementById(id);
 const f=x=>x==null?'–':String(x);
@@ -747,14 +749,14 @@ function match(x,s,d,D,B,tol,g,m){
  if(d!=null&&(x.d==null||Math.abs(x.d-d)>t))return false;
  if(D!=null&&(x.D==null||Math.abs(x.D-D)>t))return false;
  if(B!=null&&(x.B==null||Math.abs(x.B-B)>t))return false;
- if(s){const hay=x._h||(x._h=(x.n+' '+x.n.replace(/[\s\-\/]/g,'')+' '+x.m+' '+x.t+' '+x.g).toLowerCase());if(!s.split(/\s+/).every(w=>hay.includes(w)))return false;}
+ if(s){const hay=x._h||(x._h=(x.n+' '+x.n.replace(/[\s\-\/]/g,'')+' '+x.m+' '+x.t+' '+x.g).toLowerCase());if(!s.replace(/impa\W*(?=\d)/,'impa ').split(/\s+/).every(w=>x.im&&(w===x.im||w==='impa')||hay.includes(w)))return false;}
  return true;}
 const NOIMG='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="8" fill="#eef0f5"/><g fill="none" stroke="#a3a8c0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="22" width="36" height="28" rx="3"/><circle cx="32" cy="31" r="3"/><path d="m24 47 10-9 7 6 6-5 9 8"/></g><text x="40" y="66" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="8" font-weight="600" fill="#7d829c">No image</text></svg>');
 const thumb=x=>x.th==='lineaire-lagers'?NOIMG:'img/zoek/'+x.th+'.webp';
 function tr(x,mv){const st='';
  const c=(k)=>'<span class="c'+(mv[k]!=null?' hit':'')+'">'+f(x[k])+'</span>';
  return '<a class="lz-tr" href="en/lagers-zoeken.html#lager='+x.id+'"><span class="lz-ico"><img src="'+thumb(x)+'" alt="" loading="lazy"></span>'+
- '<span class="lz-nr"><b>'+esc(x.n)+(dimTxt(x)?' <span class="lz-dim">'+dimTxt(x)+'</span>':'')+'</b><small>'+esc(x.t)+' · '+esc(x.m)+'</small><span class="lz-mob"><span class="mm"><i>Bore</i> '+f(x.d)+' mm</span><span class="mm"><i>Outside</i> '+f(x.D)+' mm</span><span class="mm"><i>Width</i> '+f(x.B)+' mm</span>'+stockCell(x)+'</span></span>'+
+ '<span class="lz-nr"><b>'+esc(x.n)+(dimTxt(x)?' <span class="lz-dim">'+dimTxt(x)+'</span>':'')+'</b><small>'+esc(x.t)+' · '+esc(x.m)+'</small>'+(x.im?'<small class="lz-im">IMPA '+x.im+'</small>':'')+'<span class="lz-mob"><span class="mm"><i>Bore</i> '+f(x.d)+' mm</span><span class="mm"><i>Outside</i> '+f(x.D)+' mm</span><span class="mm"><i>Width</i> '+f(x.B)+' mm</span>'+stockCell(x)+'</span></span>'+
  '<span class="m">'+esc(x.m)+'</span>'+c('d')+c('D')+c('B')+stockCell(x)+'<span class="lz-arr">›</span></a>';}
 function banner(){const g=gsel.value,b=$('lzSoort');if(!g){b.hidden=true;return;}
  const name=g==='rvs'?'Stainless steel bearings':(g.startsWith('t:')?g.slice(2)+'s':g.slice(2));const n=DATA.filter(x=>match(x,'',null,null,null,false,g,'')).length;
@@ -771,7 +773,9 @@ function list(){banner();
  if(g)tags.push(['fg',g==='rvs'?'Stainless steel bearings':g.slice(2)]);if(m)tags.push(['fm',m]);
  $('lzTags').innerHTML=tags.map(t=>'<button class="lz-tag" data-k="'+t[0]+'">'+esc(t[1])+' ✕</button>').join('');
  let h='<div class="lz-tr lz-th"><span></span><span>Bearing number</span><span>Brand</span><span class="c ch">Bore<small>d · in mm</small></span><span class="c ch">Outside diameter<small>D · in mm</small></span><span class="c ch">Width<small>B · in mm</small></span><span class="c ch">'+(LOADED?'Stock':'')+'</span><span></span></div>';
- if(!L.length)h+='<div class="lz-empty">No product found with this size or number.<br>Call us on <a href="tel:+31104264354" style="color:inherit;font-weight:700;text-decoration:underline">+31 10 426 43 54</a> and we will look it up for you.</div>';
+ const iq=(s.match(/^(?:impa\W*)?(\d{6})$/)||[])[1],ia=!L.length&&iq&&IMPA.find(a=>a[0]===iq);
+ if(ia)h+='<div class="lz-empty"><b>'+esc(ia[1])+'</b><br>IMPA '+ia[0]+' · '+esc(J.T[ia[2]][LG])+'<br>Available on request.<br><a class="btn btn-primary" style="margin-top:14px" href="en/offerte.html?product='+encodeURIComponent(ia[1]+' (IMPA '+ia[0]+')')+'">Request a quote</a></div>';
+ else if(!L.length)h+='<div class="lz-empty">No product found with this size or number.<br>Call us on <a href="tel:+31104264354" style="color:inherit;font-weight:700;text-decoration:underline">+31 10 426 43 54</a> and we will look it up for you.</div>';
  const PL={"Self-aligning ball bearing": "Self-aligning ball bearings", "Spindle bearing (precision)": "Spindle bearings (precision)", "Toroidal roller bearing (CARB)": "Toroidal roller bearings (CARB)", "Tapered roller bearing inner ring": "Tapered roller bearing inner rings", "Drawn cup needle bearing (open)": "Drawn cup needle bearings (open)", "Drawn cup needle bearing (closed end)": "Drawn cup needle bearings (closed end)", "Needle roller and cage assembly": "Needle roller and cage assemblies", "Inner ring": "Inner rings", "Thrust ball bearing": "Thrust ball bearings", "Spherical roller thrust bearing": "Spherical roller thrust bearings", "Needle roller thrust bearing": "Needle roller thrust bearings", "Cylindrical roller thrust cage assembly": "Cylindrical roller thrust cage assemblies", "Tapered roller thrust bearing": "Tapered roller thrust bearings", "Insert bearing": "Insert bearings", "Flanged bearing unit": "Flanged bearing units", "Plummer block unit": "Plummer block units", "Insert bearing unit": "Insert bearing units", "Flanged housing": "Flanged housings", "Plummer block housing": "Plummer block housings", "Rod end": "Rod ends", "Radial spherical plain bearing": "Radial spherical plain bearings", "Axial spherical plain bearing": "Axial spherical plain bearings", "Bush": "Bushes", "Flanged bush": "Flanged bushes", "Cam follower (with stud)": "Cam followers (with stud)", "Track roller": "Track rollers", "Support roller": "Support rollers", "Carriage": "Carriages", "Guide rail": "Guide rails", "Linear ball bearing unit": "Linear ball bearing units", "Linear ball bearing": "Linear ball bearings", "Adapter sleeve": "Adapter sleeves", "Withdrawal sleeve": "Withdrawal sleeves", "Support ring": "Support rings", "Lock washer": "Lock washers", "Washer": "Washers", "Cover / cap": "Covers / caps", "Shaft washer": "Shaft washers", "Oil seal": "Oil seals", "Nilos ring": "Nilos rings", "O-ring": "O-rings", "V-ring": "V-rings", "Housing seal": "Housing seals", "Speedi-Sleeve": "Speedi-Sleeves", "V-belt (wrapped)": "V-belts (wrapped)", "V-belt (cogged)": "V-belts (cogged)", "Variable speed belt": "Variable speed belts", "Banded belt": "Banded belts", "V-belt pulley (taper lock)": "V-belt pulleys (taper lock)"};const pl=s=>PL[s]||(/lager$/.test(s)?s+'s':s);let last=null,lastG=null;L.slice(shown-PAGE,shown).forEach(x=>{if(so==='std'&&x.t!==last){last=x.t;h+='<div class="lz-grp">'+(x.g!==lastG?'<small>'+esc(x.g)+'</small>':'')+esc(pl(x.t))+' <span>('+L.filter(y=>y.t===x.t).length+')</span></div>';lastG=x.g;}h+=tr(x,m0);});
  $('lzRows').innerHTML=h;
  $('lzMore').innerHTML=lzPager(L.length);}
@@ -793,9 +797,9 @@ function detail(x){try{window.EbeleRecent&&EbeleRecent.add({id:"lager-"+x.id,lab
  '<div class="lz-det"><div class="lz-col">'+
  (isRing?'<div class="lz-card"><h2>Dimensions</h2><div class="lz-drawing">'+drawing(x,null)+'</div></div>':'')+
  '<div class="lz-card"><h2>Specifications</h2><table class="lz-tbl">'+
- spec('Part number',esc(x.n))+spec('Brand',esc(x.m))+spec('Type',esc(x.t))+spec('Bore diameter (d)',x.d!=null?f(x.d)+' mm':null)+spec('Outside diameter (D)',x.D!=null?f(x.D)+' mm':null)+spec('Width (B)',x.B!=null?f(x.B)+' mm':null)+spec('Weight',x.w!=null?f(x.w)+' kg':null)+spec('Seal',x.a)+spec('Bearing clearance',x.c)+spec('Insulation',vlOf(x.n))+spec('Material',x.r?'Stainless steel':null)+
+ spec('Part number',esc(x.n))+spec('IMPA number',x.im)+spec('Brand',esc(x.m))+spec('Type',esc(x.t))+spec('Bore diameter (d)',x.d!=null?f(x.d)+' mm':null)+spec('Outside diameter (D)',x.D!=null?f(x.D)+' mm':null)+spec('Width (B)',x.B!=null?f(x.B)+' mm':null)+spec('Weight',x.w!=null?f(x.w)+' kg':null)+spec('Seal',x.a)+spec('Bearing clearance',x.c)+spec('Insulation',vlOf(x.n))+spec('Material',x.r?'Stainless steel':null)+
  '</table></div></div>'+
- '<div class="lz-col"><div class="lz-card lz-box"><div class="lz-pic"><img src="'+img+'" alt=""><div><div class="lz-t">'+esc(x.t)+'</div><h1>'+esc(x.n)+(dimTxt(x)?' <span class="lz-h1dim">'+dimTxt(x)+'</span>':'')+'</h1><div class="sub">Brand: <b>'+esc(x.m)+'</b></div></div></div>'+
+ '<div class="lz-col"><div class="lz-card lz-box"><div class="lz-pic"><img src="'+img+'" alt=""><div><div class="lz-t">'+esc(x.t)+'</div><h1>'+esc(x.n)+(dimTxt(x)?' <span class="lz-h1dim">'+dimTxt(x)+'</span>':'')+'</h1><div class="sub">Brand: <b>'+esc(x.m)+'</b></div>'+(x.im?'<div class="lz-im">IMPA '+x.im+'</div>':'')+'</div></div>'+
  '<div class="lz-avail"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>'+(qty(x)>0?'<div>'+qty(x)+' in stock<small>Ready for collection or shipping 1 day after ordering</small></div>':'<div>Available<small>Usually delivered within one working day</small></div>')+'</div>'+
  '<a class="btn btn-primary" href="en/offerte.html?product='+encodeURIComponent(x.n+' '+x.m)+'">Request a quote</a>'+
  '<div class="lz-call">Prefer to call? <a href="tel:+31104264354" style="color:inherit;font-weight:700;text-decoration:underline">010 426 43 54</a></div></div>'+

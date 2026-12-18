@@ -247,7 +247,11 @@
   // Alle artikelen uit de voorraadlijst (artikelen.json): pas laden als de zoeker opent
   function loadBig(d) {
     if (d._big) return; d._big = 1;
-    fetch(base + "artikelen.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (J) {
+    Promise.all([
+      fetch(base + "artikelen.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch(base + "impa-lagers.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+    ]).then(function (both) {
+      var J = both[0];
       var L = EN ? 1 : 0, have = {}, arts = d.arts || (d.arts = []);
       arts.forEach(function (p) { var m = /#(?:lager|art)=([^&]+)/.exec(p.u || ""); if (m) have[m[1]] = 1; });
       var f = function (x) { return EN ? String(x) : String(x).replace(".", ","); };
@@ -259,6 +263,16 @@
         if (r[4] && r[5] && r[6]) p.s = f(r[4]) + "x" + f(r[5]) + "x" + f(r[6]);
         p._c = norm(p.n).replace(/ /g, ""); p._h = norm(p.n + " " + p.m + " " + p.t);
         arts.push(p);
+      });
+      // IMPA-nummers van lagers: [code, type, soort, [artikel-id's]]
+      var byId = {};
+      arts.forEach(function (p) { var m = /#lager=([^&]+)/.exec(p.u || ""); if (m) byId[m[1]] = p; });
+      d.impa = both[1].map(function (a) {
+        var t = J.T[a[2]], ps = a[3].map(function (id) { return byId[id]; }).filter(Boolean);
+        ps.forEach(function (p) { p.im = a[0]; });
+        // geen artikel met dit nummer: toon het type met een link naar het offerteformulier
+        if (!ps.length) ps = [{ n: a[1], m: T("Op aanvraag", "On request"), t: t[L], im: a[0], art: 1, i: "img/zoek/" + t[3] + ".webp", u: "offerte.html?product=" + encodeURIComponent(a[1] + " (IMPA " + a[0] + ")") }];
+        return { c: a[0], ps: ps };
       });
       lastKey = null;
       if (input && input.value.trim()) run();
@@ -326,7 +340,7 @@
     });
     return '<a class="es-r" style="--i:' + (idx || 0) + '" href="' + esc(pageUrl(p.u)) + '">' +
       '<img src="' + esc(imgSrc(p)) + '" alt="" decoding="async">' +
-      '<span class="es-nm"><b>' + name + (p.art && p.s ? ' <span class="es-dim">' + esc(String(p.s).replace(/\s*\u00d7\s*/g, "x").replace(/\s*mm$/, "")) + '</span>' : '') + '</b>' + (p.art ? '<small>' + esc(p.impa ? "IMPA " + p.impa + " · " + p.t : p.t + " · " + p.m) + '</small>' : (showCat ? '<small>' + esc(p.c) + '</small>' : '')) +
+      '<span class="es-nm"><b>' + name + (p.art && p.s ? ' <span class="es-dim">' + esc(String(p.s).replace(/\s*\u00d7\s*/g, "x").replace(/\s*mm$/, "")) + '</span>' : '') + '</b>' + (p.art ? '<small>' + esc(p.impa ? "IMPA " + p.impa + " · " + p.t : (p.im ? "IMPA " + p.im + " · " : "") + p.t + " · " + p.m) + '</small>' : (showCat ? '<small>' + esc(p.c) + '</small>' : '')) +
       (p.art || p.ns ? '' : '<em>' + T("Op voorraad", "In stock") + '</em>') + '</span>' +
       '</a>';
   }
@@ -451,6 +465,18 @@
     var series = order.length > 1 && all.length > 6 ? order.map(function (k) { return { k: k.toUpperCase(), n: ser[k].length }; }) : [];
     return { list: list, total: all.length, all: all, series: series.slice(0, 8) };
   }
+  // Lagers op IMPA-nummer: 770306, "impa 770306" of het begin ervan (vanaf 4 cijfers)
+  function impaHits(d, q) {
+    var m = /^(?:impa)?(77\d{2,4})$/.exec(norm(q).replace(/ /g, ""));
+    if (!m || !d.impa) return null;
+    var hits = d.impa.filter(function (x) { return x.c.indexOf(m[1]) === 0; }), all = [];
+    if (!hits.length) return null;
+    if (m[1].length === 6) all = hits[0].ps;
+    else hits.slice(0, 6).forEach(function (x) { all.push(x.ps[0]); });
+    all = all.map(function (p) { return { p: p, s: 100 }; });
+    return { list: all.slice(0, 6), total: all.length, all: all, series: [] };
+  }
+
   // Loctite: zoeken op IMPA-code, typenummer (243) of "loctite ..."; weak = alleen gevonden op omschrijving
   function loctiteHits(arts, q, terms) {
     var qc = norm(q).replace(/ /g, ""), words = norm(q).split(" "), strong = [], weak = [];
@@ -503,6 +529,8 @@
         .slice(0, 8);
       var ar = artHits((d.arts || []).filter(function (p) { return !p.impa; }), q, terms), arts = ar.list;
       var more = ar.total > arts.length;
+      var ih = impaHits(d, q);
+      if (ih && (ih.all[0].p.im === q.replace(/\D/g, "") || !ar.total)) { ar = ih; arts = ar.list; more = ar.total > arts.length; }
       var lh = loctiteHits((d.arts || []).filter(function (p) { return p.impa; }), q, terms);
       var lo = lh.strong.length || hits.length ? lh.strong : lh.weak;
       if (lo.length && !ar.total) {
